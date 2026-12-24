@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Besichtigungen</title>
+<link rel="icon" href="symbol.png">
+<link rel="apple-touch-icon" href="symbol.png">
+<meta name="apple-mobile-web-app-title" content="Besichtigungen">
+<style>
+:root{
+  --grund:#f3f5f4; --flaeche:#ffffff; --text:#17211e; --leise:#56645f; --linie:#d9e0dd;
+  --akzent:#1f6f5c; --akzent-flaeche:#e3f0ec; --warn:#8a4b00; --warn-flaeche:#fdf0dc;
+}
+@media (prefers-color-scheme:dark){:root{
+  --grund:#101614; --flaeche:#18211e; --text:#e8eeec; --leise:#9bada7; --linie:#2b3834;
+  --akzent:#6cc4ab; --akzent-flaeche:#1c332d; --warn:#f0b866; --warn-flaeche:#33270f;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--grund);color:var(--text);font:17px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:620px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+h1{font-size:21px;font-weight:650;margin:0}
+p{margin:0}
+#stand{color:var(--leise);font-size:14px}
+button,.knopf{font:inherit;font-size:16px;font-weight:600;color:var(--akzent);background:var(--flaeche);border:1px solid var(--linie);border-radius:10px;
+  min-height:46px;padding:10px 16px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+button:disabled{opacity:.6}
+#neu{min-width:118px}
+:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
+.hinweis{background:var(--warn-flaeche);color:var(--warn);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.naechster{background:var(--akzent-flaeche);border-radius:16px;padding:18px;margin-bottom:26px}
+.wann{font-size:26px;line-height:1.2;font-weight:650;text-wrap:balance}
+.bald{color:var(--akzent);font-weight:600;margin:2px 0 12px}
+.name{font-weight:650;overflow-wrap:anywhere}
+.naechster .name{font-size:19px}
+.wo{color:var(--leise)}
+.zeile{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.zeile .haupt{background:var(--akzent);border-color:var(--akzent);color:var(--grund)}
+h2{font-size:15px;font-weight:600;color:var(--leise);margin:24px 0 8px}
+.termin{display:grid;grid-template-columns:62px 1fr 48px;align-items:center;gap:12px;background:var(--flaeche);border:1px solid var(--linie);border-radius:14px;
+  padding:12px 12px 12px 16px;margin-bottom:8px}
+.uhr{font-variant-numeric:tabular-nums;font-weight:650;font-size:19px;align-self:start}
+.termin .knopf{width:48px;padding:0}
+.neu{display:inline-block;background:var(--akzent);color:var(--grund);font-size:12px;font-weight:650;border-radius:5px;padding:0 7px;margin-left:8px;vertical-align:2px}
+.zeitgleich{color:var(--warn);font-weight:600}
+.leer{background:var(--flaeche);border:1px solid var(--linie);border-radius:16px;padding:24px 18px;color:var(--leise)}
+.leer b{display:block;color:var(--text);font-size:19px;margin-bottom:4px}
+details{border-top:1px solid var(--linie);margin-top:26px;padding-top:6px}
+details + details{margin-top:6px}
+summary{cursor:pointer;color:var(--leise);padding:10px 0}
+ul{list-style:none;margin:0;padding:0}
+li{padding:7px 0;color:var(--leise)}
+svg{width:22px;height:22px;fill:currentColor}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--linie);border-radius:12px;padding:4px;margin-bottom:18px}
+nav[hidden]{display:none}
+nav button{border:0;background:none;color:var(--text);min-height:44px;border-radius:9px;font-weight:600}
+nav button[aria-pressed=true]{background:var(--flaeche);color:var(--akzent)}
+details.gespraech{background:var(--flaeche);border:1px solid var(--linie);border-radius:14px;margin:0 0 8px;padding:0}
+.gespraech summary{list-style:none;color:var(--text);padding:12px 16px}
+.gespraech summary::-webkit-details-marker{display:none}
+.gespraech .kopf{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.gespraech .kopf span{color:var(--leise);font-size:14px;white-space:nowrap}
+.gespraech .lage{color:var(--akzent);font-size:15px;font-weight:600}
+.gespraech .lage.mensch{color:var(--warn)}
+.gespraech .kurz{color:var(--leise);font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gespraech[open] .kurz{display:none}
+.blasen{padding:0 12px 14px}
+.grund{color:var(--leise);font-size:15px;margin:0 4px 10px}
+.blase{border-radius:14px;padding:10px 13px;margin:0 0 8px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px}
+.blase small{display:block;color:var(--leise);font-size:13px;margin-bottom:2px}
+.person{background:var(--grund);margin-right:26px}
+.wir{background:var(--akzent-flaeche);margin-left:26px}
+.system{color:var(--leise);font-size:14px;text-align:center;padding:2px 8px}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><h1>Besichtigungen</h1><p id="stand" role="status">Wird geladen …</p></div>
+    <button id="neu" type="button">Neu laden</button>
+  </header>
+  <nav id="reiter" aria-label="Ansicht" hidden><button id="r-termine" type="button" aria-pressed="true">Termine</button><button id="r-anfragen" type="button" aria-pressed="false">Anfragen</button></nav>
+  <div id="hinweise" role="alert"></div>
+  <div id="inhalt"></div>
+  <div id="zu"></div>
+  <div id="anfragen" hidden></div>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+// Namen stammen von fremden Personen: immer nur als Text einsetzen, nie als HTML.
+function el(art, klasse, ...kinder){
+  const e = document.createElement(art);
+  if (klasse) e.className = klasse;
+  for (const k of kinder) if (k != null && k !== "") e.append(k);
+  return e;
+}
+const TAGE = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
+const lokal = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const repo = location.hostname.split(".")[0] + "/" + location.pathname.split("/")[1];
+const quellen = datei => lokal ? [datei, "ersatz-" + datei]     // nur Probelauf auf dem PC, zwei Quellen wie draussen
+  : ["https://api.github.com/repos/" + repo + "/contents/" + datei + "?ref=daten", "https://raw.githubusercontent.com/" + repo + "/daten/" + datei];
+const merke = (k, v) => { try { if (v === undefined) return localStorage.getItem(k) || ""; localStorage.setItem(k, v); } catch { /* gesperrt: dann ohne */ } return ""; };
+const WARNUNG_MIN = 20;                                  // deutlich ueber LEBENSZEICHEN_MIN in handy.py
+let verlauf = null, sicht = "termine", holtVerlauf = false, verlaufFehlt = false;
+let daten = null, fehler = "", laeuft = false, lauf = 0, begonnen = 0, geholt = 0, nochmal = 0, fehlversuche = 0;
+
+// Im Link steht der Schluessel fuer die Termine und nur bei André dahinter, nach einem Punkt, der fuer die Gespraeche.
+function beide(){
+  const m = /^([\w-]{43})(?:\.([\w-]{43}))?$/.exec(location.hash.slice(1));
+  if (!m) return [merke("schluessel"), merke("schluessel2")];
+  const zwei = m[2] || (m[1] === merke("schluessel") ? merke("schluessel2") : "");
+  merke("schluessel", m[1]); merke("schluessel2", zwei);
+  return [m[1], zwei];
+}
+const schluessel = () => beide()[0], schluessel2 = () => beide()[1];
+const bytes = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+async function lesen(text, mit = schluessel()){
+  const roh = bytes(text.trim());
+  const k = await crypto.subtle.importKey("raw", bytes(mit.replace(/-/g, "+").replace(/_/g, "/") + "="), "AES-GCM", false, ["decrypt"]);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name: "AES-GCM", iv: roh.slice(0, 12)}, k, roh.slice(12))));
+}
+async function holen(datei){
+  for (const q of quellen(datei)){
+    const halt = new AbortController(), uhrwerk = setTimeout(() => halt.abort(), 10000);   // ein haengender Abruf darf die Seite nie festhalten
+    try {
+      const api = q.includes("api.github");
+      const r = await fetch(api ? q : q + "?t=" + Date.now(), {cache: "no-cache", signal: halt.signal, headers: api ? {Accept: "application/vnd.github.raw+json"} : {}});
+      if (r.ok) return await r.text();
+    } catch { /* naechste Quelle */ } finally { clearTimeout(uhrwerk); }
+  }
+  return "";
+}
+// Die Ersatzquelle hinkt manchmal ein paar Minuten nach: nie einen neueren Stand damit ueberschreiben (eine Stunde zurueck ist die Zeitumstellung).
+function aelter(neu){
+  const zurueck = daten ? new Date(daten.stand) - new Date(neu.stand) : 0;
+  return zurueck > 0 && zurueck < 18e5;
+}
+
+const tagVon = iso => new Date(iso.slice(0, 10) + "T12:00:00");
+function tag(iso){
+  const n = Math.round((tagVon(iso) - tagVon(jetzt())) / 864e5), d = tagVon(iso);
+  const datum = TAGE[d.getDay()] + ", " + iso.slice(8, 10) + "." + iso.slice(5, 7) + ".";
+  return n === 0 ? "Heute" : n === 1 ? "Morgen" : datum;
+}
+function jetzt(){
+  const d = new Date();
+  return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 19);
+}
+const uhr = iso => iso.slice(11, 16);
+const zeit = t => uhr(t.start) + " bis " + uhr(t.ende) + " Uhr";
+const seit = iso => (new Date() - new Date(iso)) / 6e4;
+function bald(t){
+  const min = Math.round(-seit(t.start));
+  if (min <= 0) return "Läuft gerade";
+  if (min < 60) return "In " + min + (min === 1 ? " Minute" : " Minuten");
+  const h = Math.floor(min / 60);
+  if (h < 24) return "In " + h + " Std." + (min % 60 ? " " + min % 60 + " Min." : "");
+  const n = Math.round((tagVon(t.start) - tagVon(jetzt())) / 864e5);
+  return n === 1 ? "Morgen" : "In " + n + " Tagen";
+}
+const nameVon = t => t.name || "Name fehlt im Portal";
+const neuMarke = t => seit(t.gebucht) < 720 ? el("span", "neu", "Neu") : null;
+const zeitgleich = t => t.zeitgleich.length ? el("p", "zeitgleich", "Zur selben Zeit: " + t.zeitgleich.join(" und ")) : null;
+function link(klasse, ziel, ...inhalt){ const a = el("a", "knopf " + klasse, ...inhalt); a.href = ziel; return a; }
+const haeuser = () => new Set(daten.termine.map(t => t.adresse)).size;
+const anruf = t => "tel:" + t.telefon.replace(/[^\d+]/g, "");
+function hoerer(){
+  const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"), p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true");
+  p.setAttribute("d", "M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z");
+  s.append(p);
+  return s;
+}
+function naechster(t){
+  const wege = [];
+  if (t.telefon) wege.push(link("haupt", anruf(t), "Anrufen"));
+  if (t.adresse){ const r = link("", "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(t.adresse), "Route"); r.target = "_blank"; r.rel = "noopener noreferrer"; wege.push(r); }
+  return el("section", "naechster", el("p", "wann", tag(t.start) + ", " + zeit(t)), el("p", "bald", bald(t)), el("p", "name", nameVon(t), neuMarke(t)),
+    el("p", "wo", [t.wohnung, t.adresse].filter(Boolean).join(", ")), zeitgleich(t), el("div", "zeile", ...wege));
+}
+function termin(t){
+  let a = el("span");
+  if (t.telefon){ a = link("", anruf(t), hoerer()); a.setAttribute("aria-label", nameVon(t) + " anrufen"); }
+  return el("div", "termin", el("div", "uhr", uhr(t.start)), el("div", "", el("p", "name", nameVon(t), neuMarke(t)), el("p", "wo", haeuser() > 1 ? t.wohnung + ", " + t.adresse : t.wohnung), zeitgleich(t)), a);
+}
+function zugeklappt(id, titel, liste){
+  if (!liste.length) return null;
+  const d = el("details", "", el("summary", "", titel + " (" + liste.length + ")"),
+    el("ul", "", ...liste.map(t => el("li", "", tag(t.start) + ", " + uhr(t.start) + " Uhr: " + nameVon(t) + ", " + t.wohnung))));
+  d.id = id;
+  d.open = !!($(id) && $(id).open);
+  return d;
+}
+const hinweis = text => el("p", "hinweis", text);
+
+function zeichnen(){
+  const h = [];
+  if (fehler) h.push(hinweis(fehler));
+  if (!daten){ $("hinweise").replaceChildren(...h); $("stand").textContent = laeuft ? "Wird geladen …" : "Noch keine Daten"; return; }
+  const alt = seit(daten.stand);
+  const frisch = Date.now() - geholt < 18e4;               // nur nach einem gelungenen Abruf ist ein alter Stand ein Zeichen fuer den Laptop
+  const im = daten.geprueft || daten.stand;                // wann zuletzt wirklich im Portal nachgesehen wurde
+  $("stand").textContent = "Stand " + (tag(im) === "Heute" ? "" : tag(im) + ", ") + uhr(im) + " Uhr" + (laeuft && !frisch ? ", wird aktualisiert …" : "");
+  if (frisch && alt > WARNUNG_MIN) h.push(hinweis("Seit " + (alt < 120 ? Math.round(alt) + " Minuten" : Math.round(alt / 60) + " Stunden") + " kommt nichts Neues an. Vermutlich ist der Laptop aus oder ohne Internet."));
+  if (daten.warnung) h.push(hinweis("Neue Buchungen kommen gerade nicht an. " + daten.warnung));
+  $("hinweise").replaceChildren(...h);
+  const gespraeche = daten.verlauf && schluessel2();
+  $("reiter").hidden = !gespraeche;
+  if (!gespraeche && sicht !== "termine") zeige("termine");
+  const nun = jetzt(), offen = daten.termine.filter(t => t.ende > nun), teile = [];
+  if (!offen.length) teile.push(el("div", "leer", el("b", "", "Zurzeit ist nichts gebucht"), "Sobald jemand einen Termin bucht, steht er hier."));
+  else {
+    teile.push(naechster(offen[0]));
+    let vorher = "";
+    for (const t of offen.slice(1)){
+      if (t.start.slice(0, 10) !== vorher){ vorher = t.start.slice(0, 10); teile.push(el("h2", "", tag(t.start))); }
+      teile.push(termin(t));
+    }
+  }
+  $("inhalt").replaceChildren(...teile);
+  const vorbei = daten.termine.filter(t => t.ende <= nun).reverse().concat(daten.vorbei);
+  $("zu").replaceChildren(...[zugeklappt("abgesagt", "Abgesagt", daten.abgesagt), zugeklappt("vorbei", "Letzte 7 Tage", vorbei)].filter(Boolean));
+}
+// ── Gespräche mit Interessenten ──
+const WER = {person: "", wir: "Wir", system: ""};
+const kurzzeit = iso => iso ? (tag(iso) === "Heute" ? uhr(iso) + " Uhr" : iso.slice(8, 10) + "." + iso.slice(5, 7) + "., " + uhr(iso) + " Uhr") : "";
+function gespraech(g, i){
+  const letzte = g.nachrichten.filter(n => n.von !== "system").at(-1);
+  const d = el("details", "gespraech", el("summary", "", el("div", "kopf", el("p", "name", g.name), el("span", "", kurzzeit(g.zeit))),
+    el("p", "wo", g.wohnung), el("p", "lage" + (/Menschen/.test(g.stand) ? " mensch" : ""), g.stand[0].toUpperCase() + g.stand.slice(1)), letzte ? el("p", "kurz", letzte.text.replace(/\s+/g, " ")) : null),
+    el("div", "blasen", g.grund ? el("p", "grund", "Entschieden, weil: " + g.grund) : null,
+      ...g.nachrichten.map(n => n.von === "system" ? el("p", "system", n.text + " (" + kurzzeit(n.zeit) + ")")
+        : el("div", "blase " + (n.von === "wir" ? "wir" : "person"), el("small", "", (WER[n.von] || g.name) + ", " + kurzzeit(n.zeit)), n.text || "(ohne Text)"))));
+  d.id = "g" + i + g.name + g.wohnung;
+  d.open = !!($(d.id) && $(d.id).open);
+  return d;
+}
+function anfragenZeichnen(){
+  if (!verlauf){ $("anfragen").replaceChildren(el("div", "leer", el("b", "", verlaufFehlt ? "Gerade nicht erreichbar" : "Wird geladen …"), verlaufFehlt ? "Ich versuche es gleich wieder." : "")); return; }
+  const text = verlauf.hindernis ? "Zurzeit wird nichts beantwortet. " + verlauf.hindernis : verlauf.automatik === "an" ? "" : verlauf.automatik === "probe" ? "Probe: Es wird nur aufgeschrieben, nichts beantwortet." : "Die Automatik ist aus, Anfragen werden von Hand beantwortet.";
+  $("anfragen").replaceChildren(...[text ? hinweis(text) : null, verlauf.mail ? hinweis(verlauf.mail) : null, ...verlauf.gespraeche.map(gespraech)].filter(Boolean));
+}
+// Der Verlauf ist groß: nur holen, wenn ihn jemand ansieht und er sich geändert hat.
+async function verlaufHolen(){
+  if (sicht !== "anfragen" || !daten || !daten.verlauf || !schluessel2() || holtVerlauf || (verlauf && verlauf.kennung === daten.verlauf)) return;
+  holtVerlauf = true;
+  const text = await holen("verlauf.txt");
+  let neu = null;
+  try { if (text) neu = await lesen(text, schluessel2()); } catch { /* gerade neu verschluesselt: beim naechsten Mal */ }
+  holtVerlauf = false; verlaufFehlt = !neu;
+  if (neu && (!verlauf || neu.kennung === daten?.verlauf)){ verlauf = neu; merke("verlauf", text); }
+  anfragenZeichnen();
+}
+function zeige(was){
+  sicht = was;
+  for (const r of ["termine", "anfragen"]) $("r-" + r).setAttribute("aria-pressed", String(r === was));
+  $("inhalt").hidden = $("zu").hidden = was !== "termine"; $("anfragen").hidden = was !== "anfragen";
+  if (was === "anfragen"){ anfragenZeichnen(); verlaufHolen(); }
+}
+$("r-termine").onclick = () => zeige("termine");
+$("r-anfragen").onclick = () => zeige("anfragen");
+
+async function laden(){
+  if (laeuft && Date.now() - begonnen < 25000) return;    // laenger haengt nur ein Abruf, den das Handy im Hintergrund eingefroren hat
+  if (!schluessel()){
+    fehler = "Diese Seite braucht deinen persönlichen Link. Öffne ihn noch einmal aus deiner Mail oder scanne den Code am PC (Programm Besichtigungen, „Aufs Handy“) und lege das Symbol danach neu auf den Home-Bildschirm.";
+    return zeichnen();
+  }
+  const ich = ++lauf;
+  begonnen = Date.now(); laeuft = true; $("neu").disabled = true;
+  zeichnen();
+  const text = await holen("daten.txt");
+  let neu = null, passt = true;
+  try { if (text) neu = await lesen(text); } catch { passt = false; }
+  if (ich !== lauf) return;                               // inzwischen laeuft ein neuerer Abruf
+  if (neu){ geholt = Date.now(); fehlversuche = 0; if (!aelter(neu)){ daten = neu; merke("stand", text); } fehler = ""; }
+  else if (passt){ fehler = "Gerade keine Verbindung. Ich versuche es gleich wieder."; clearTimeout(nochmal); if (++fehlversuche < 3) nochmal = setTimeout(auto, 15000); }
+  else { fehler = "Dieser Link gilt nicht mehr. Lass dir von André den neuen geben (am PC unter „Aufs Handy“), lösche das alte Symbol und lege das neue auf den Home-Bildschirm."; daten = verlauf = null; $("inhalt").replaceChildren(); $("zu").replaceChildren(); $("anfragen").replaceChildren(); }
+  laeuft = false; $("neu").disabled = false;
+  zeichnen();
+  verlaufHolen();
+}
+const auto = () => { if (!document.hidden && Date.now() - begonnen > 5000) laden(); };
+$("neu").onclick = async () => {
+  $("neu").textContent = "Lädt …";
+  await laden();
+  $("neu").textContent = fehler || !daten || daten.warnung || seit(daten.stand) > WARNUNG_MIN ? "Neu laden" : "Aktuell";
+  setTimeout(() => { $("neu").textContent = "Neu laden"; }, 2000);
+};
+addEventListener("hashchange", () => { lauf++; laeuft = false; laden(); });
+document.addEventListener("visibilitychange", auto);     // beim Zurueckholen meldet sich je nach Handy ein anderes davon
+for (const was of ["pageshow", "focus", "online"]) addEventListener(was, auto);
+(async () => {                                            // erst der letzte bekannte Stand, dann der neue
+  const alt = merke("stand");
+  if (alt && schluessel()) try { daten = await lesen(alt); zeichnen(); } catch { /* anderer Schluessel */ }
+  const gemerkt = merke("verlauf");
+  if (gemerkt && schluessel2()) try { verlauf = await lesen(gemerkt, schluessel2()); } catch { /* anderer Schluessel */ }
+  laden();
+})();
+setInterval(auto, 100000);   // GitHub erlaubt 60 Abrufe je Stunde
+setInterval(() => { if (!document.hidden && daten) zeichnen(); }, 20000);
+</script>
+</body>
+</html>
